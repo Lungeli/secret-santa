@@ -172,10 +172,12 @@ export default function AdminPage() {
 
   return (
     <div className="flex min-h-screen flex-col px-5 pb-28 pt-6">
-      <header className="flex flex-col items-center gap-3 text-center">
-        <Logo size={80} />
-        <h1 className="text-[26px] font-extrabold leading-tight">Worldvision International Nepal - East Field Office</h1>
-        <p className="-mt-2 text-[22px] font-semibold text-navy-soft">Secret Santa</p>
+      <header className="flex items-center justify-center gap-3">
+        <Logo size={64} className="shrink-0" />
+        <div className="text-left">
+          <h1 className="text-[26px] font-extrabold leading-tight">Worldvision International Nepal - East Field Office</h1>
+          <p className="mt-1 text-[22px] font-semibold text-navy-soft">Secret Santa</p>
+        </div>
       </header>
 
       <section className="mt-6 rounded-xl border border-line bg-white p-4 shadow-sm">

@@ -15,7 +15,7 @@ function Envelope({ open, onOpen, children }) {
         aria-label={open ? undefined : "Tap the seal to reveal your match"}
         onClick={open ? undefined : onOpen}
         onKeyDown={open ? undefined : (e) => (e.key === "Enter" || e.key === " ") && onOpen()}
-        className={`relative w-full ${open ? "aspect-[1.05]" : "aspect-[1.6] cursor-pointer"}`}
+        className={`relative w-full ${open ? "aspect-[1.81]" : "aspect-[1.6] cursor-pointer"}`}
       >
         {/* back */}
         <div className="absolute inset-0 rounded-md bg-[#e9e4d6] shadow-[0_10px_24px_rgba(27,42,73,.18)]" />
@@ -97,10 +97,12 @@ export default function RevealPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center px-6 pb-24 pt-14 text-center text-gold-dark">
-      <Logo size={72} className="mb-3" />
-      <p className="mb-8 text-[22px] font-extrabold leading-tight text-navy">Worldvision International Nepal East Field Office</p>
+      <div className="mb-8 flex items-center justify-center gap-3">
+        <Logo size={64} className="shrink-0" />
+        <p className="text-left text-[22px] font-extrabold leading-tight text-navy">Worldvision International Nepal East Field Office</p>
+      </div>
       {eventTitle && <p className="mb-2 text-xs font-semibold uppercase tracking-widest">{eventTitle}</p>}
-      <h1 className="text-[28px] font-medium leading-tight">Hey {giver},
+      <h1 className="text-[22px] font-medium leading-tight">Hey {giver},
         <br />
         Ready to play Secret Santa?
       </h1>
@@ -110,9 +112,9 @@ export default function RevealPage() {
           {showMatch && (
             <>
               <p className="text-sm">You are gifting to</p>
-              <p className="mt-1 break-words text-[40px] font-semibold leading-tight">{receiver}</p>
+              <p className="mt-1 break-words font-script text-[44px] font-normal leading-snug">{receiver}</p>
               {(budget || prettyDate) && (
-                <div className="mt-5 text-sm">
+                <div className="mt-1 text-xs">
                   {budget && <p>Minimum budget: {budget}</p>}
                   {prettyDate && <p>Date: {prettyDate}</p>}
                 </div>

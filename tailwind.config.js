@@ -11,6 +11,7 @@ module.exports = {
         line: "#e3dfd2",
       },
       fontFamily: {
+        script: ["var(--font-script)", "cursive"],
         sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
       },
       keyframes: {
