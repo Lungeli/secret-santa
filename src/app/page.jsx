@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Logo from "@/components/Logo";
-import { encodePayload, generatePairings } from "@/utils/secretSanta";
+import { decodePayload, encodePayload, generatePairings } from "@/utils/secretSanta";
 
 const STORAGE_KEY = "rtnfg_santa_draft";
 const MAX_AGE_MS = 1209600000; // 14 days
@@ -146,6 +146,29 @@ export default function AdminPage() {
       ta.remove();
     }
     setCopiedIds((ids) => (ids.includes(r.id) ? ids : [...ids, r.id]));
+  };
+
+  const downloadCsv = () => {
+    if (!window.confirm("The CSV shows who drew whom. Download it anyway?")) return;
+    const cell = (v) => {
+      let t = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; // stop spreadsheets treating names as formulas
+      return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+    };
+    const lines = [["Giver", "Receiver", "Link"]];
+    for (const r of generatedResults) {
+      const data = decodePayload(r.token);
+      lines.push([r.name, data?.receiver ?? "", `${window.location.origin}/reveal#s=${r.token}`]);
+    }
+    const csv = "\uFEFF" + lines.map((l) => l.map(cell).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `secret-santa-pairings-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   };
 
   const reset = () => {
@@ -294,6 +317,12 @@ export default function AdminPage() {
           <p className="mt-3 text-xs text-navy-soft">
             Pairings are drawn. Send each person their own link. Matches stay hidden here so you can play too.
           </p>
+        )}
+
+        {isGenerated && (
+          <button type="button" onClick={downloadCsv} className="mt-4 w-full rounded-lg bg-navy py-2.5 text-sm font-medium text-white transition hover:bg-navy/90">
+            Download Pairings (CSV)
+          </button>
         )}
 
         {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>}
